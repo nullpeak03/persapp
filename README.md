@@ -7,7 +7,16 @@ and notes.
 
 See `PLAN.md` for the full spec and data model.
 
-## Run it
+## Live app (GitHub Pages)
+
+**https://nullpeak03.github.io/persapp/**
+
+Hosted from the `main` branch of this repo (Settings → Pages →
+Deploy from a branch). Open that URL on your phone, then use
+**Install app** (Chrome/Edge) or Share → Add to Home Screen (iOS)
+to put the planner icon on your home screen.
+
+## Run it locally
 
 Option A — static server (recommended):
 

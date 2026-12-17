@@ -1,0 +1,15 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node (unused — this is a zero-dependency static app, kept for safety)
+node_modules/
+
+# Local backups / exports — planner data must never be committed
+*.json
+!manifest.webmanifest
+personal-planner-backup-*.json
