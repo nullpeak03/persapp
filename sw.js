@@ -1,7 +1,7 @@
 /* Personal Planner service worker — offline app shell.
    Bump CACHE_VERSION whenever index.html / app.js / styles.css change,
    otherwise installed PWAs keep serving the old cached files. */
-const CACHE_VERSION = "persapp-v1";
+const CACHE_VERSION = "persapp-v2";
 const CORE = [
   "./",
   "./index.html",
