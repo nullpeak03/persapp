@@ -9,7 +9,10 @@ See `PLAN.md` for the full spec and data model.
 
 ## Live app (GitHub Pages)
 
-**https://nullpeak03.github.io/persapp/**
+**https://nullpeak03.github.io/persapp/** — homepage explaining the
+app and its features. The planner itself lives at
+**https://nullpeak03.github.io/persapp/app/** (installed/home-screen
+copies open straight into the planner).
 
 Hosted from the `main` branch of this repo (Settings → Pages →
 Deploy from a branch). Open that URL on your phone, then use
