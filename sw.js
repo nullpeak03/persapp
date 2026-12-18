@@ -1,10 +1,12 @@
 /* Personal Planner service worker — offline app shell.
    Bump CACHE_VERSION whenever index.html / app.js / styles.css change,
    otherwise installed PWAs keep serving the old cached files. */
-const CACHE_VERSION = "persapp-v2";
+const CACHE_VERSION = "persapp-v3";
 const CORE = [
   "./",
   "./index.html",
+  "./app/",
+  "./app/index.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
@@ -32,15 +34,16 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   // App document: network-first (fresh HTML when online), fall back to cache offline.
+  // Cache key is the request URL itself so / (landing) and /app/ (planner) stay separate.
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE_VERSION).then((c) => c.put("./index.html", copy));
+          caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(() => caches.match(req))
     );
     return;
   }

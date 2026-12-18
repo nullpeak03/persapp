@@ -4,284 +4,182 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
-<meta name="description" content="Personal Planner — plan tasks, study, goals, habits and notes for day, week, month and year. Works offline; your data stays on this device.">
+<meta name="description" content="Personal Planner — plan tasks, study, goals, habits and notes for day, week, month and year. Free, no account, works offline. Your data stays on your device.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Planner">
-<title>Personal Planner — Tasks, Study, Goals, Habits, Notes</title>
+<title>Personal Planner — Plan your day, week, month &amp; year</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
-<div class="layout">
-  <aside class="sidebar">
-    <div class="brand">
-      <h1>Personal Planner</h1>
-      <p>Plan small actions. Achieve big goals.</p>
-    </div>
-    <nav class="nav" id="mainNav">
-      <button data-action="nav" data-view="dashboard" class="nav-btn active">Dashboard</button>
-      <button data-action="nav" data-view="planner" class="nav-btn">Daily Planner</button>
-      <button data-action="nav" data-view="week" class="nav-btn">Week Planner</button>
-      <button data-action="nav" data-view="calendar" class="nav-btn">Calendar</button>
-      <button data-action="nav" data-view="tasks" class="nav-btn">Tasks</button>
-      <button data-action="nav" data-view="study" class="nav-btn">Study</button>
-      <button data-action="nav" data-view="goals" class="nav-btn">Goals</button>
-      <button data-action="nav" data-view="habits" class="nav-btn">Habits</button>
-      <button data-action="nav" data-view="notes" class="nav-btn">Notes</button>
-      <button data-action="nav" data-view="data" class="nav-btn">Data &amp; Backup</button>
-    </nav>
-    <div class="sidebar-foot">
-      <p>Your data stays on this device and is saved automatically after every change.</p>
-      <button class="btn btn-small btn-block" data-action="export-data">Export backup</button>
-    </div>
-  </aside>
+<header class="site-nav">
+  <a class="brand" href="./">
+    <img src="icons/icon-192.png" alt="" width="34" height="34">
+    <span>Personal Planner</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#preview">Preview</a>
+    <a href="#install">Install</a>
+    <a class="btn btn-primary btn-small" href="app/">Open Planner →</a>
+  </nav>
+</header>
 
-  <main class="main">
-    <header class="topbar">
-      <div>
-        <h2 id="pageTitle">Dashboard</h2>
-        <p id="pageSub" class="muted"></p>
-      </div>
-      <div class="topbar-actions">
-        <button class="btn hidden" id="installBtn" data-action="install-app">Install app</button>
-        <button class="btn" data-action="add-task">+ Task</button>
-        <button class="btn" data-action="add-session">+ Study session</button>
-        <button class="btn btn-primary" data-action="add-note">+ Note</button>
-      </div>
-    </header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">Free · No account · Works offline</p>
+    <h1>Plan small actions.<br>Achieve <span class="accent">big goals.</span></h1>
+    <p class="lead">One calm planner for everything: daily tasks, study plans, habits, goals and notes — organised by day, week, month and year.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="app/">Open the Planner →</a>
+      <button class="btn btn-lg hidden" id="landingInstallBtn" type="button">↓ Install app</button>
+    </div>
+    <p class="hero-note">Your data is saved only on your device — no sign-up, no server, nothing leaves your phone or laptop.</p>
 
-    <!-- DASHBOARD -->
-    <section class="view" id="view-dashboard">
-      <div class="card hidden" id="gettingStarted">
-        <h3>Getting started — your planner is empty</h3>
-        <ol class="simple-list">
-          <li><strong>Add a subject</strong> in Study (e.g. Mathematics), then add its topics/chapters.</li>
-          <li><strong>Plan your days</strong> in Daily Planner or Week Planner — add tasks, set a time, and break big tasks into subtasks.</li>
-          <li><strong>Make study repeat</strong> (e.g. every Mon/Wed/Fri) and mark sessions Planned, then tick them Done as you finish.</li>
-          <li><strong>Add a big goal</strong> in Goals and break it into small milestones; link tasks to it.</li>
-          <li><strong>Start a habit</strong> and check it off daily to build a streak.</li>
-          <li>Back up anytime from <strong>Data &amp; Backup</strong> (Export JSON) — your data stays on this device until you delete it.</li>
+    <div class="hero-phone" aria-hidden="true">
+      <div class="phone">
+        <div class="phone-bar"><span>Personal Planner</span><span class="pill">Today</span></div>
+        <div class="phone-stats">
+          <div><strong>3/5</strong><small>Tasks today</small></div>
+          <div><strong>2h 30m</strong><small>Study this week</small></div>
+          <div><strong>12 🔥</strong><small>Day streak</small></div>
+        </div>
+        <div class="phone-task done">✓ Morning revision — Maths <span>07:00</span></div>
+        <div class="phone-task">Physics: Newton's laws <span>17:00</span></div>
+        <div class="phone-task">Weekly review <span>20:00</span></div>
+        <div class="phone-study">📚 Study planned · Maths 2h · Tue/Wed/Fri</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <h2>Everything in one place</h2>
+    <p class="section-sub">From the smallest daily action to your biggest yearly goal.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="icon">🗓️</div>
+        <h3>Daily &amp; Week Planner</h3>
+        <p>An hour-by-hour day plan, plus a Mon–Sun week board. Add events per day, tick things off, and carry overdue items to today in one tap.</p>
+      </article>
+      <article class="card">
+        <div class="icon">✅</div>
+        <h3>Tasks with subtasks</h3>
+        <p>Break any task into small steps. Priorities, times, categories, search and filters for Today, Upcoming, Overdue and Completed.</p>
+      </article>
+      <article class="card">
+        <div class="icon">📚</div>
+        <h3>Study tracker</h3>
+        <p>Subjects → topics → study sessions, with planned-vs-done tracking. Weekly and monthly hour targets roll up automatically.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🔁</div>
+        <h3>Recurring plans</h3>
+        <p>Set tasks and study sessions to repeat daily or on chosen weekdays — e.g. Maths every Mon/Wed/Fri — until an end date you pick.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🎯</div>
+        <h3>Goals &amp; milestones</h3>
+        <p>Life, year, month and week goals broken into small milestone actions, with progress bars and tasks linked to each goal.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🔥</div>
+        <h3>Habits &amp; streaks</h3>
+        <p>Check in each day and watch your streak grow. See the last 14 days at a glance and keep the chain going.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🗒️</div>
+        <h3>Notes</h3>
+        <p>Quick notes linked to any date, with tags and pinning. Search everything instantly.</p>
+      </article>
+      <article class="card">
+        <div class="icon">📅</div>
+        <h3>Calendar views</h3>
+        <p>Day, week, month and year views show your tasks, study sessions and goal deadlines — plan ahead at any scale.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="preview" class="section preview">
+    <h2>See it in action</h2>
+    <p class="section-sub">The same planner, on your phone or your laptop.</p>
+    <div class="shots">
+      <figure>
+        <div class="shot shot-phone">
+          <div class="shot-head">Week Planner</div>
+          <div class="shot-day today"><strong>Today</strong><span>✓ Revise Maths · 07:00</span><span>Physics · 17:00</span></div>
+          <div class="shot-day"><strong>Tomorrow</strong><span>Maths 2h session</span><span>Read 20 min 🔥</span></div>
+          <div class="shot-day"><strong>Fri</strong><span>Mock test</span></div>
+        </div>
+        <figcaption>Plan the whole week in one board</figcaption>
+      </figure>
+      <figure>
+        <div class="shot shot-wide">
+          <div class="shot-head">Study <span class="pill">Done 12h · Planned 4h</span></div>
+          <div class="shot-row"><span>Mathematics</span><span class="bar"><i style="width:72%"></i></span><span>3/4 topics</span></div>
+          <div class="shot-row"><span>Physics</span><span class="bar"><i style="width:45%"></i></span><span>2/5 topics</span></div>
+          <div class="shot-row muted-row"><span>Weekly target 10h — 2h planned, keep going 💪</span></div>
+        </div>
+        <figcaption>Track subjects, topics and hours</figcaption>
+      </figure>
+      <figure>
+        <div class="shot shot-phone">
+          <div class="shot-head">Goals</div>
+          <div class="shot-goal"><strong>Master Maths this term</strong><span class="bar"><i style="width:66%"></i></span><small>Year goal · 66%</small></div>
+          <div class="shot-goal"><strong>Study 10h this week</strong><span class="bar"><i style="width:40%"></i></span><small>Week goal · 40%</small></div>
+        </div>
+        <figcaption>Big goals, broken into small steps</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="install" class="section">
+    <h2>Put it on your home screen</h2>
+    <p class="section-sub">It installs like a normal app — no app store needed.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Android (Chrome / Edge)</h3>
+        <ol>
+          <li>Open this page in Chrome or Edge.</li>
+          <li>Tap <strong>Install app</strong> above (or the install icon in the address bar).</li>
+          <li>Tap <strong>Install</strong> — the Planner icon appears on your home screen.</li>
         </ol>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button class="btn btn-primary btn-small" data-action="add-subject">+ Add subject</button>
-          <button class="btn btn-small" data-action="add-task">+ Add task</button>
-          <button class="btn btn-small" data-action="add-goal">+ Add goal</button>
-          <button class="btn btn-small" data-action="add-habit">+ Add habit</button>
-        </div>
       </div>
-      <div class="stats-grid" id="dashStats"></div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head"><h3>Today's tasks</h3><button class="btn btn-small" data-action="nav" data-view="planner">Open planner</button></div>
-          <div id="dashTodayTasks"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>Habits today</h3><button class="btn btn-small" data-action="nav" data-view="habits">All habits</button></div>
-          <div id="dashHabits"></div>
-        </div>
+      <div class="step">
+        <h3>iPhone / iPad (Safari)</h3>
+        <ol>
+          <li>Open this page in Safari.</li>
+          <li>Tap the <strong>Share</strong> button.</li>
+          <li>Choose <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
+        </ol>
       </div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head"><h3>Upcoming (next 7 days)</h3></div>
-          <div id="dashUpcoming"></div>
-        </div>
-        <div>
-          <div class="card">
-            <div class="card-head"><h3>Study progress</h3><button class="btn btn-small" data-action="nav" data-view="study">Open study</button></div>
-            <div id="dashStudy"></div>
-          </div>
-          <div class="card">
-            <div class="card-head"><h3>Goals</h3><button class="btn btn-small" data-action="nav" data-view="goals">Open goals</button></div>
-            <div id="dashGoals"></div>
-          </div>
-        </div>
+      <div class="step">
+        <h3>Desktop (Chrome / Edge)</h3>
+        <ol>
+          <li>Open this page in Chrome or Edge.</li>
+          <li>Click the install icon in the address bar.</li>
+          <li>It opens in its own window, like a desktop app.</li>
+        </ol>
       </div>
-    </section>
+    </div>
+    <div class="privacy card">
+      <h3>🔒 Private by design</h3>
+      <p><strong>No account.</strong> No server stores your plans — everything is saved in your own browser on your own device, automatically, after every change. It works fully offline once loaded. Want a copy or a backup? Use <strong>Data &amp; Backup → Export</strong> inside the planner to download a JSON file you fully own.</p>
+    </div>
+    <div class="hero-actions center">
+      <a class="btn btn-primary btn-lg" href="app/">Start planning — it's free →</a>
+    </div>
+  </section>
+</main>
 
-    <!-- DAILY PLANNER -->
-    <section class="view hidden" id="view-planner">
-      <div class="card">
-        <div class="toolbar">
-          <div class="toolbar-group">
-            <button class="btn btn-small" data-action="planner-prev">&larr; Prev</button>
-            <button class="btn btn-small" data-action="planner-today">Today</button>
-            <button class="btn btn-small" data-action="planner-next">Next &rarr;</button>
-            <input type="date" id="plannerDateInput">
-          </div>
-          <button class="btn btn-primary btn-small" data-action="add-task">+ Task on this day</button>
-        </div>
-        <div id="weekStrip" class="week-strip"></div>
-        <form id="quickTaskForm" class="quick-add">
-          <input id="quickTaskTitle" placeholder="Quick add a task for this day... (e.g. Revise Physics Ch 3, 18:00)" autocomplete="off">
-          <input type="time" id="quickTaskTime">
-          <button class="btn btn-primary" type="submit">Add</button>
-        </form>
-      </div>
-      <div class="grid-2 planner-grid">
-        <div class="card">
-          <h3 id="plannerDayTitle">Day plan</h3>
-          <div id="plannerTimeline"></div>
-        </div>
-        <div>
-          <div class="card">
-            <div class="card-head"><h3>Habits</h3><button class="btn btn-small" data-action="add-habit">+ Habit</button></div>
-            <div id="plannerHabits"></div>
-          </div>
-          <div class="card">
-            <div class="card-head"><h3>Study sessions</h3><button class="btn btn-small" data-action="add-session">+ Session</button></div>
-            <div id="plannerStudy"></div>
-          </div>
-          <div class="card">
-            <div class="card-head"><h3>Notes for this day</h3><button class="btn btn-small" data-action="add-note">+ Note</button></div>
-            <div id="plannerNotes"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<footer class="site-footer">
+  <p>Personal Planner · Plan small actions. Achieve big goals.</p>
+  <p class="muted">Free &amp; open — <a href="https://github.com/nullpeak03/persapp">source on GitHub</a></p>
+</footer>
 
-    <!-- WEEK PLANNER -->
-    <section class="view hidden" id="view-week">
-      <div class="card">
-        <div class="toolbar">
-          <div class="toolbar-group">
-            <button class="btn btn-small" data-action="week-prev">&larr; Prev week</button>
-            <button class="btn btn-small" data-action="week-this">This week</button>
-            <button class="btn btn-small" data-action="week-next">Next week &rarr;</button>
-            <strong id="weekTitle"></strong>
-          </div>
-          <p class="muted" id="weekSummary" style="margin:0"></p>
-        </div>
-        <div id="weekBoard" class="week-board"></div>
-        <p class="muted" style="margin:10px 0 0">Each column is one day. Add tasks or study sessions per day, or open the day in the Daily Planner. Recurring items repeat on their pattern days.</p>
-      </div>
-    </section>
-
-    <!-- CALENDAR -->
-    <section class="view hidden" id="view-calendar">
-      <div class="card">
-        <div class="toolbar">
-          <div class="toolbar-group">
-            <button class="btn btn-small" data-action="cal-prev">&larr;</button>
-            <button class="btn btn-small" data-action="cal-today">Today</button>
-            <button class="btn btn-small" data-action="cal-next">&rarr;</button>
-            <strong id="calTitle"></strong>
-          </div>
-          <div class="toolbar-group" id="calModeGroup">
-            <button class="btn btn-small" data-action="cal-mode" data-mode="day">Day</button>
-            <button class="btn btn-small" data-action="cal-mode" data-mode="week">Week</button>
-            <button class="btn btn-small" data-action="cal-mode" data-mode="month">Month</button>
-            <button class="btn btn-small" data-action="cal-mode" data-mode="year">Year</button>
-          </div>
-        </div>
-        <div id="calBody"></div>
-      </div>
-      <div class="card">
-        <h3 id="calDayPanelTitle">Selected day</h3>
-        <div id="calDayPanel"></div>
-      </div>
-    </section>
-
-    <!-- TASKS -->
-    <section class="view hidden" id="view-tasks">
-      <div class="card">
-        <div class="toolbar">
-          <input type="search" id="taskSearch" placeholder="Search tasks..." class="grow">
-          <select id="taskFilter">
-            <option value="all">All tasks</option>
-            <option value="today">Today</option>
-            <option value="upcoming">Upcoming</option>
-            <option value="overdue">Overdue</option>
-            <option value="completed">Completed</option>
-            <option value="pending">Pending</option>
-            <option value="nodate">No date</option>
-          </select>
-          <button class="btn btn-primary" data-action="add-task">+ New task</button>
-        </div>
-        <p class="muted" id="taskCount"></p>
-        <div id="taskList"></div>
-      </div>
-    </section>
-
-    <!-- STUDY -->
-    <section class="view hidden" id="view-study">
-      <div class="toolbar page-toolbar">
-        <p class="muted">Subjects &rarr; topics &rarr; logged study sessions. Hours roll up into week/month views automatically.</p>
-        <div class="toolbar-group">
-          <button class="btn" data-action="add-subject">+ Subject</button>
-          <button class="btn" data-action="add-topic">+ Topic</button>
-          <button class="btn btn-primary" data-action="add-session">+ Log session</button>
-        </div>
-      </div>
-      <div class="stats-grid" id="studyStats"></div>
-      <div id="studySubjects" class="cards-grid"></div>
-      <div class="card">
-        <h3>Recent study sessions</h3>
-        <div id="studySessionsList"></div>
-      </div>
-    </section>
-
-    <!-- GOALS -->
-    <section class="view hidden" id="view-goals">
-      <div class="toolbar page-toolbar">
-        <p class="muted">Big goals for the year/month/week broken into small milestone actions.</p>
-        <button class="btn btn-primary" data-action="add-goal">+ New goal</button>
-      </div>
-      <div id="goalsList" class="cards-grid"></div>
-    </section>
-
-    <!-- HABITS -->
-    <section class="view hidden" id="view-habits">
-      <div class="toolbar page-toolbar">
-        <p class="muted">Check off each day. Streaks and the last 14 days update automatically.</p>
-        <button class="btn btn-primary" data-action="add-habit">+ New habit</button>
-      </div>
-      <div id="habitsList" class="cards-grid"></div>
-    </section>
-
-    <!-- NOTES -->
-    <section class="view hidden" id="view-notes">
-      <div class="card">
-        <div class="toolbar">
-          <input type="search" id="noteSearch" placeholder="Search notes title, body or tags..." class="grow">
-          <button class="btn btn-primary" data-action="add-note">+ New note</button>
-        </div>
-        <div id="notesGrid" class="cards-grid"></div>
-      </div>
-    </section>
-
-    <!-- DATA -->
-    <section class="view hidden" id="view-data">
-      <div class="grid-2">
-        <div class="card">
-          <h3>Your data</h3>
-          <div id="dataStats"></div>
-          <p class="muted">Data is stored only in this browser on this device and is saved automatically after every change. It is never deleted except when you delete it here or clear this browser's site data.</p>
-        </div>
-        <div class="card">
-          <h3>Backup &amp; restore</h3>
-          <p class="muted">Export a backup file regularly. You can import it later on this device (or another browser) to restore everything.</p>
-          <div class="stack">
-            <button class="btn btn-primary" data-action="export-data">Export backup (JSON)</button>
-            <label class="btn btn-block-label" for="importFile">Import backup...</label>
-            <input type="file" id="importFile" accept=".json,application/json" class="hidden-file">
-            <button class="btn btn-danger" data-action="clear-all">Delete all my data</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-</div>
-
-<div id="modalOverlay" class="modal-overlay hidden">
-  <div class="modal-card" role="dialog" aria-modal="true">
-    <div id="modalContent"></div>
-  </div>
-</div>
-
-<script src="app.js"></script>
+<script src="landing.js"></script>
 </body>
 </html>
