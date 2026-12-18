@@ -32,7 +32,26 @@ if (installBtn) {
 }
 
 if ("serviceWorker" in navigator) {
+  // Auto-update: when a new worker activates, reload once so the page
+  // (HTML/CSS/JS) is never stuck on a stale cached version.
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  });
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch((err) => console.warn("Service worker registration failed:", err));
+    navigator.serviceWorker.register("sw.js").then((reg) => {
+      if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
+      reg.addEventListener("updatefound", () => {
+        const w = reg.installing;
+        if (!w) return;
+        w.addEventListener("statechange", () => {
+          if (w.state === "installed" && navigator.serviceWorker.controller) {
+            w.postMessage({ type: "SKIP_WAITING" });
+          }
+        });
+      });
+    }).catch((err) => console.warn("Service worker registration failed:", err));
   });
 }

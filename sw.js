@@ -1,7 +1,8 @@
 /* Personal Planner service worker — offline app shell.
-   Bump CACHE_VERSION whenever index.html / app.js / styles.css change,
-   otherwise installed PWAs keep serving the old cached files. */
-const CACHE_VERSION = "persapp-v4";
+   Network-first for same-origin assets so updates arrive immediately
+   (the old cache-first strategy pinned stale CSS/JS in users' browsers).
+   Bump CACHE_VERSION only when the offline CORE list itself changes. */
+const CACHE_VERSION = "persapp-v5";
 const CORE = [
   "./",
   "./index.html",
@@ -48,17 +49,25 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static assets: cache-first, then network (and cache the result).
+  // Same-origin static assets: network-first (fresh file online, cache offline).
+  // Cross-origin requests are left to the browser default.
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(req).then((cached) =>
-      cached ||
-      fetch(req).then((res) => {
-        if (res.ok && new URL(req.url).origin === self.location.origin) {
+    fetch(req)
+      .then((res) => {
+        if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
         }
         return res;
       })
-    )
+      .catch(() => caches.match(req))
   );
+});
+
+// Let a page ask this worker to activate immediately (used by the
+// auto-update reload in app.js / landing.js).
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
 });
