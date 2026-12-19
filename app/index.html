@@ -13,26 +13,31 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<link rel="stylesheet" href="../styles.css?v=20261218c">
+<link rel="stylesheet" href="../styles.css?v=20261219a">
 </head>
 <body>
 <div class="layout">
   <aside class="sidebar">
     <div class="brand">
-      <h1>Personal Planner</h1>
-      <p>Plan small actions. Achieve big goals.</p>
+      <img class="brand-logo" src="../icons/icon-192.png" alt="" width="40" height="40">
+      <div><h1>Personal Planner</h1>
+      <p>Small actions. Big goals.</p></div>
     </div>
     <nav class="nav" id="mainNav">
-      <button data-action="nav" data-view="dashboard" class="nav-btn active">Dashboard</button>
-      <button data-action="nav" data-view="planner" class="nav-btn">Daily Planner</button>
-      <button data-action="nav" data-view="week" class="nav-btn">Week Planner</button>
-      <button data-action="nav" data-view="calendar" class="nav-btn">Calendar</button>
-      <button data-action="nav" data-view="tasks" class="nav-btn">Tasks</button>
-      <button data-action="nav" data-view="study" class="nav-btn">Study</button>
-      <button data-action="nav" data-view="goals" class="nav-btn">Goals</button>
-      <button data-action="nav" data-view="habits" class="nav-btn">Habits</button>
-      <button data-action="nav" data-view="notes" class="nav-btn">Notes</button>
-      <button data-action="nav" data-view="data" class="nav-btn">Data &amp; Backup</button>
+      <div class="nav-label">Plan</div>
+      <button data-action="nav" data-view="dashboard" class="nav-btn active"><span class="nav-ico">◈</span>Dashboard</button>
+      <button data-action="nav" data-view="planner" class="nav-btn"><span class="nav-ico">☀</span>Daily Planner</button>
+      <button data-action="nav" data-view="week" class="nav-btn"><span class="nav-ico">▤</span>Week Planner</button>
+      <button data-action="nav" data-view="calendar" class="nav-btn"><span class="nav-ico">▦</span>Calendar</button>
+      <button data-action="nav" data-view="tasks" class="nav-btn"><span class="nav-ico">✓</span>Tasks</button>
+      <div class="nav-label">Grow</div>
+      <button data-action="nav" data-view="study" class="nav-btn"><span class="nav-ico">📚</span>Study</button>
+      <button data-action="nav" data-view="goals" class="nav-btn"><span class="nav-ico">◎</span>Goals</button>
+      <button data-action="nav" data-view="habits" class="nav-btn"><span class="nav-ico">🔥</span>Habits</button>
+      <button data-action="nav" data-view="notes" class="nav-btn"><span class="nav-ico">✎</span>Notes</button>
+      <div class="nav-label">More</div>
+      <button data-action="nav" data-view="chess" class="nav-btn"><span class="nav-ico">♞</span>Chess</button>
+      <button data-action="nav" data-view="data" class="nav-btn"><span class="nav-ico">⛁</span>Data &amp; Backup</button>
       <a class="nav-btn nav-link" href="../">&larr; Back to home page</a>
     </nav>
     <div class="sidebar-foot">
@@ -254,6 +259,44 @@
       </div>
     </section>
 
+    <!-- CHESS -->
+    <section class="view hidden" id="view-chess">
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-group chess-controls">
+            <select id="chessMode" aria-label="Game mode">
+              <option value="ai">Play vs computer</option>
+              <option value="human">Pass &amp; play (2 players)</option>
+            </select>
+            <select id="chessDifficulty" aria-label="Computer strength">
+              <option value="1">Easy</option>
+              <option value="2" selected>Medium</option>
+              <option value="3">Hard</option>
+            </select>
+            <select id="chessSide" aria-label="Your side">
+              <option value="w">Play as White</option>
+              <option value="b">Play as Black</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-small" id="chessUndo">Undo</button>
+            <button type="button" class="btn btn-primary btn-small" id="chessNew">New game</button>
+          </div>
+        </div>
+        <div class="chess-wrap">
+          <div class="chess-main">
+            <div id="chessStatus" class="chess-status">Your move (White)</div>
+            <div id="chessBoard" class="chess-board" role="grid" aria-label="Chess board"></div>
+            <div id="chessPromo"></div>
+          </div>
+          <aside class="chess-side">
+            <h4>Moves</h4>
+            <ol id="chessMoves" class="move-list"></ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- DATA -->
     <section class="view hidden" id="view-data">
       <div class="grid-2">
@@ -283,6 +326,7 @@
   </div>
 </div>
 
-<script src="../app.js?v=20261218c"></script>
+<script src="../app.js?v=20261219a"></script>
+<script src="chess.js?v=20261219a"></script>
 </body>
 </html>

@@ -2,12 +2,13 @@
    Network-first for same-origin assets so updates arrive immediately
    (the old cache-first strategy pinned stale CSS/JS in users' browsers).
    Bump CACHE_VERSION only when the offline CORE list itself changes. */
-const CACHE_VERSION = "persapp-v6";
+const CACHE_VERSION = "persapp-v7";
 const CORE = [
   "./",
   "./index.html",
   "./app/",
   "./app/index.html",
+  "./app/chess.js",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",

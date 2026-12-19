@@ -32,11 +32,13 @@ if (installBtn) {
 }
 
 if ("serviceWorker" in navigator) {
-  // Auto-update: when a new worker activates, reload once so the page
-  // (HTML/CSS/JS) is never stuck on a stale cached version.
+  // Auto-update: when a new worker replaces an existing one, reload once so
+  // the page is never stuck on a stale cached version. (First visit has no
+  // controller yet, so skip the reload then.)
+  const hadController = !!navigator.serviceWorker.controller;
   let reloading = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (reloading) return;
+    if (reloading || !hadController) return;
     reloading = true;
     location.reload();
   });

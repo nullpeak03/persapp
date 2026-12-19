@@ -13,8 +13,41 @@ const VIEW_TITLES = {
   goals: ["Goals", "Big goals broken into small milestone actions"],
   habits: ["Habits", "Daily check-ins and streaks"],
   notes: ["Notes", "Notes linked to dates, with tags"],
+  chess: ["Chess", "Play the computer or pass & play with a friend"],
   data: ["Data & Backup", "Export, import and storage — your data stays on this device"],
 };
+
+/* Confetti burst for completing things (respects reduced motion). */
+function funConfetti(x, y) {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = document.createElement("canvas");
+  canvas.className = "confetti-canvas";
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  const colors = ["#7c3aed", "#0ea5e9", "#f43f5e", "#f59e0b", "#10b981", "#ec4899"];
+  const parts = Array.from({ length: 80 }, () => ({
+    x: x == null ? window.innerWidth / 2 : x, y: y == null ? window.innerHeight / 3 : y,
+    vx: (Math.random() - 0.5) * 13, vy: Math.random() * -10 - 3,
+    size: 4 + Math.random() * 6, color: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.32, life: 70 + Math.random() * 30,
+  }));
+  (function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = 0;
+    for (const p of parts) {
+      if (p.life <= 0) continue;
+      alive++;
+      p.life--; p.vy += 0.36; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color; ctx.globalAlpha = Math.min(1, p.life / 30);
+      ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+      ctx.restore();
+    }
+    if (alive) requestAnimationFrame(tick); else canvas.remove();
+  })();
+}
+window.funConfetti = funConfetti;
 
 /* ---------- date helpers (local, timezone-safe) ---------- */
 function pad(n) { return String(n).padStart(2, "0"); }
@@ -653,6 +686,7 @@ function renderWeek() {
 function renderAll() {
   renderNav(); renderDashboard(); renderPlanner(); renderWeek(); renderCalendar();
   renderTasks(); renderStudy(); renderGoals(); renderHabits(); renderNotes(); renderData();
+  if (typeof renderChess === "function") renderChess(); // defined in chess.js
 }
 function commit() { save(); renderAll(); }
 
@@ -1088,6 +1122,7 @@ document.addEventListener("change", (e) => {
   if (act === "toggle-task") {
     const task = byId(state.tasks, el.dataset.taskId);
     const occDate = el.dataset.date || "";
+    if (el.checked) funConfetti();
     if (task && occDate && task.repeat && task.repeat.type !== "none") { setOccField(task.id, "tasks", occDate, { done: el.checked }); commit(); }
     else if (task) { task.done = el.checked; commit(); }
   } else if (act === "toggle-subtask") {
@@ -1105,7 +1140,7 @@ document.addEventListener("change", (e) => {
   } else if (act === "toggle-milestone") {
     const g = byId(state.goals, el.dataset.goalId);
     const m = g && g.milestones.find((x) => x.id === el.dataset.milestoneId);
-    if (m) { m.done = el.checked; commit(); }
+    if (m) { if (el.checked) funConfetti(); m.done = el.checked; commit(); }
   }
 });
 document.getElementById("plannerDateInput").addEventListener("change", (e) => {
@@ -1159,11 +1194,13 @@ async function installApp() {
     : "To install this app:\n\n• Chrome/Edge: use the Install icon in the address bar or the browser menu → \"Install app\"\n• Firefox: use the menu → \"Add to Home Screen\" (if shown)\n\nYou need to open this page over http://localhost or https (PWAs do not install from file://).");
 }
 if ("serviceWorker" in navigator) {
-  // Auto-update: when a new worker activates, reload once so the page
-  // (HTML/CSS/JS) is never stuck on a stale cached version.
+  // Auto-update: when a new worker replaces an existing one, reload once so
+  // the page is never stuck on a stale cached version. (First visit has no
+  // controller yet, so skip the reload then.)
+  const hadController = !!navigator.serviceWorker.controller;
   let reloading = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (reloading) return;
+    if (reloading || !hadController) return;
     reloading = true;
     location.reload();
   });
